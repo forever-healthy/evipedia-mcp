@@ -227,7 +227,7 @@ export function createServer(): McpServer {
 
   server.tool(
     "list_updates",
-    "List recently published or revised evipedia.ai reviews, newest first — the catalogue's change feed. Returns a JSON array of {title, slug, status, date}, where status is 'new' (first publication) or 'updated' (an existing review revised) and date is YYYY-MM-DD. Called with no arguments it returns the last 7 days (at most 100 entries); pass `days` for a different window, e.g. days: 30. The full review is at https://evipedia.ai/{slug}, and get_conclusion/get_review take the slug. Use this for recency ('what's new?'); use list_reviews to enumerate the whole catalogue and search_reviews to find a specific intervention.",
+    "List recently published or revised evipedia.ai reviews, newest first — the catalogue's change feed. Returns a JSON array of {title, slug, status, date}, where status is 'new' (first publication) or 'updated' (an existing review revised) and date is YYYY-MM-DD. Called with no arguments it returns the last 7 days, capped at the 100 most recent entries; pass `days` for a different window (e.g. days: 30) — an explicit `days` is never capped, so a wide window can return hundreds of entries. The full review is at https://evipedia.ai/{slug}, and get_conclusion/get_review take the slug. Use this for recency ('what's new?'); use list_reviews to enumerate the whole catalogue and search_reviews to find a specific intervention.",
     {
       days: z.number().int().positive().optional()
         .describe("Only include reviews dated on or after (today − N days), e.g. 7 for the past week. Omit to use the default 7-day window. The catalogue turns over quickly — a large window returns hundreds of entries."),
@@ -279,7 +279,7 @@ export function createServer(): McpServer {
 
   server.tool(
     "get_conclusion",
-    "Get just the plain-text conclusion of an evidence review.",
+    "Get just the plain-text conclusion of an evidence review — the evidence-based bottom line, without the methodology, findings, or references. Prefer this for 'does X work?' questions; use get_review only when the user needs the full evidence, or get_metadata for dates and citations. Takes a slug from search_reviews, list_reviews, or list_updates; a full https://evipedia.ai/{slug} URL is also accepted and normalised to the slug. Read-only, no authentication required; an unknown slug raises \"Review not found: {slug}\".",
     { slug: z.string().describe("Review slug, e.g. 'rapamycin' (a full evipedia.ai URL is also accepted)") },
     async ({ slug }) => {
       const norm = toSlug(slug);
@@ -292,7 +292,7 @@ export function createServer(): McpServer {
 
   server.tool(
     "get_review",
-    "Get the full evidence review as raw Markdown.",
+    "Get the full evidence review as raw Markdown — methodology, findings, safety, dosing, and references. Reviews are long (often 10k+ tokens); use get_conclusion when the bottom line is enough, or get_metadata for machine-readable dates and citations. Takes a slug from search_reviews, list_reviews, or list_updates; a full https://evipedia.ai/{slug} URL is also accepted and normalised to the slug. Read-only, no authentication required; an unknown slug raises \"Review not found: {slug}\".",
     { slug: z.string().describe("Review slug, e.g. 'rapamycin' (a full evipedia.ai URL is also accepted)") },
     async ({ slug }) => {
       const norm = toSlug(slug);
@@ -321,7 +321,7 @@ export function createServer(): McpServer {
 
   server.tool(
     "suggest_review",
-    "Suggest a new review for evipedia.ai — propose an intervention the catalogue doesn't cover yet. Submits to evipedia's public suggestion form (the same one at evipedia.ai/suggest). Use only when the user explicitly wants to propose a new review — this sends a message to the evipedia team.",
+    "Suggest a new review for evipedia.ai — propose an intervention the catalogue doesn't cover yet. Submits to evipedia's public suggestion form (the same one at evipedia.ai/suggest). Use only when the user explicitly wants to propose a new review — this sends a message to the evipedia team. Search first with search_reviews to confirm the catalogue doesn't already cover it. Only `intervention` is required; `goal`, `references`, and `email` are optional and are forwarded verbatim. Returns a plain-text confirmation on success and raises \"Suggestion failed: HTTP {status}\" otherwise. Not idempotent — calling it twice files two separate suggestions.",
     {
       intervention: z.string().min(1).describe("Name of the intervention to suggest (e.g. 'Urolithin A')"),
       goal: z.string().optional().describe("Optional health or longevity goal the intervention targets"),

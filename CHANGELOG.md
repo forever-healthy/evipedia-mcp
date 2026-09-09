@@ -1,6 +1,13 @@
 # Evipedia MCP - Change Log
 
 
+### v0.1.30 — 2026-09-09
+
+* **Sharpened the tool descriptions** so an agent picks the right tool first time. `get_review` and `get_conclusion` were one-liners; both now name the sibling to reach for instead, and disclose that they are read-only and raise `Review not found: {slug}`. `get_review` warns that a full review often runs 10k+ tokens
+* Clarified that `list_updates`' 100-entry cap applies only to the default 7-day window — an explicit `days` is uncapped
+* Documented `suggest_review`'s response, and that it is **not idempotent** — calling it twice files two suggestions
+* Listed the server on [Glama](https://glama.ai/mcp/servers/forever-healthy/evipedia-mcp) with a `glama.json` manifest, and added the quality-score badge to the README
+
 ### v0.1.29 — 2026-08-25
 
 * **Renamed `suggest_intervention` → `suggest_review`** (breaking). The tool proposes a *review* for evipedia to write, so the old name described its argument rather than its effect. Arguments and behaviour are unchanged — `suggest_review(intervention, goal?, references?, email?)` still POSTs to the same public suggestion form. No alias is kept: MCP clients read the tool list on connect, so a reconnect picks up the new name
