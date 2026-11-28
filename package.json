@@ -1,6 +1,6 @@
 {
   "name": "evipedia-mcp",
-  "version": "0.1.30",
+  "version": "0.1.31",
   "description": "MCP Server for evipedia.ai — evidence-based reviews of health & longevity interventions",
   "type": "module",
   "bin": {
@@ -18,9 +18,9 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "lunr": "^2.3.9",
-    "zod": "^3.0.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/lunr": "^2.3.7",
@@ -42,5 +42,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/forever-healthy/evipedia-mcp.git"
+  },
+  "overrides": {
+    "esbuild": "^0.28.2"
   }
 }

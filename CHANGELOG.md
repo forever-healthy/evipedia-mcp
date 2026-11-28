@@ -1,6 +1,11 @@
 # Evipedia MCP - Change Log
 
 
+### v0.1.31 — 2026-11-28
+
+* **Security: updated all dependencies with known vulnerabilities.** `@modelcontextprotocol/sdk` 1.29 → 1.32.2 (request-body and batch size limits, memory exhaustion during validation, cross-origin redirect handling) and `zod` 3 → 4.6.7 (memory exhaustion on oversized collections); the hosted server's HTTP stack (`express`, `body-parser`, `proxy-addr`, `hono`, `qs`, `fast-uri`, `ip-address`) moves to patched versions with it. No change to tools, arguments or responses
+* The repository now ships `package-lock.json`, runs CI (build, type check, server start) on every push, and has Dependabot security updates enabled
+
 ### v0.1.30 — 2026-09-09
 
 * **Sharpened the tool descriptions** so an agent picks the right tool first time. `get_review` and `get_conclusion` were one-liners; both now name the sibling to reach for instead, and disclose that they are read-only and raise `Review not found: {slug}`. `get_review` warns that a full review often runs 10k+ tokens
