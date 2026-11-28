@@ -1,10 +1,14 @@
 # Evipedia MCP - Change Log
 
 
+### v0.1.32 — 2026-11-28
+
+* Hosted server: an unexpected error now returns a generic `{"error":"internal server error"}` instead of the internal error text (found by code scanning)
+
 ### v0.1.31 — 2026-11-28
 
 * **Security: updated all dependencies with known vulnerabilities.** `@modelcontextprotocol/sdk` 1.29 → 1.32.2 (request-body and batch size limits, memory exhaustion during validation, cross-origin redirect handling) and `zod` 3 → 4.6.7 (memory exhaustion on oversized collections); the hosted server's HTTP stack (`express`, `body-parser`, `proxy-addr`, `hono`, `qs`, `fast-uri`, `ip-address`) moves to patched versions with it. No change to tools, arguments or responses
-* The repository now ships `package-lock.json`, runs CI (build, type check, server start) on every push, and has Dependabot security updates enabled
+* The repository now ships `package-lock.json`, runs CI (build, type check, server start) on every push, and has Dependabot alerts enabled
 
 ### v0.1.30 — 2026-09-09
 

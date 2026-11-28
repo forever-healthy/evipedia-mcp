@@ -127,7 +127,10 @@ const app = createHttpServer(async (req, res) => {
 
     return send(res, 404, "Not found");
   } catch (err) {
-    if (!res.headersSent) send(res, 500, JSON.stringify({ error: String(err) }), "application/json");
+    // Log the details server-side only; the client gets a generic message so no
+    // internals (error text, stack, paths) leak (CodeQL js/stack-trace-exposure).
+    console.error(err);
+    if (!res.headersSent) send(res, 500, JSON.stringify({ error: "internal server error" }), "application/json");
   }
 });
 
