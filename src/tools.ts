@@ -105,7 +105,10 @@ function buildLunrIndex(searchIndex: SearchEntry[]): lunr.Index {
     this.ref("url");
     this.field("short_topic", { boost: 15 });
     this.field("alternate_names", { boost: 10 });
-    this.field("ep_keywords", { boost: 8 });
+    // 4 since 0.1.34 (was 8): once every review had keywords, a short keyword list
+    // outranked a review's own name. Measured with stuff/qa/rank-variants.mjs; the
+    // homepage (evipedia-dev _layouts/default.html) carries the same weight.
+    this.field("ep_keywords", { boost: 4 });
     for (const doc of searchIndex) this.add(doc as unknown as object);
   });
   lunrCache = { key: searchIndex, idx };

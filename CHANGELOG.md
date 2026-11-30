@@ -1,6 +1,10 @@
 # Evipedia MCP - Change Log
 
 
+### v0.1.34 — 2026-11-30
+
+* `search_reviews` ranks a review's own name above a keyword match again. Evipedia now publishes keywords (drug classes, categories of use) for every review; with the old weight a review with a short keyword list could outrank the one that was asked for by name ("low-level light therapy for skin rejuvenation" returned the general review first). The keyword weight is halved; class searches such as "statins" or "GLP-1" find their reviews as before. The search on evipedia.ai uses the same weight
+
 ### v0.1.33 — 2026-11-30
 
 * `search_reviews`: the description no longer promises a search by category. The search covers names, synonyms and keywords (drug classes such as "statins" or "GLP-1"); a category was never a searchable field
