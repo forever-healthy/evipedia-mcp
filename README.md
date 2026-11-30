@@ -1,4 +1,4 @@
-![Version](https://img.shields.io/badge/Version-0.1.32-green.svg)
+![Version](https://img.shields.io/badge/Version-0.1.33-green.svg)
 [![Forever Healthy](https://img.shields.io/badge/(c)_2026-Forever_Healthy-573D7D.svg)](https://forever-healthy.org)
 [![npm](https://img.shields.io/badge/npm-evipedia--mcp-cb3837.svg)](https://www.npmjs.com/package/evipedia-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.forever--healthy%2Fevipedia--mcp-1f6feb.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.forever-healthy/evipedia-mcp)
@@ -13,7 +13,7 @@ This project is part of the Forever Healthy [Longevity AI Stack](https://forever
 
 ## Tools
 
-* `search_reviews(query)` → matching reviews (name/synonym/keyword/category), each with its URL and conclusion
+* `search_reviews(query)` → matching reviews (name/synonym/drug class/keyword), each with its goal-qualified topic and URL
 * `list_reviews()` → the full catalogue as `{topic, slug}` pairs (canonical topic + the slug you pass to `get_review`/`get_conclusion`)
 * `list_updates(days?)` → the change feed, newest first: `{title, slug, status, date}` per recently published (`new`) or revised (`updated`) review. With no arguments it returns the last 7 days, capped at 100 entries; pass `days` for a wider window (e.g. `days: 30`)
 * `get_conclusion(slug|url)` → just the review's plain-text conclusion
@@ -70,6 +70,10 @@ You can use the bundled **`/demo`** skill to smoke-test the respective connectio
 It walks through the read tools (`get_version`, `search_reviews`, `list_reviews`, `list_updates`, `get_review`, `get_conclusion`, `get_metadata`) against live evipedia.ai data.
 
 
+## Feedback
+
+Bug reports and suggestions are welcome via [GitHub issues](https://github.com/forever-healthy/evipedia-mcp/issues).
+
 ## Architecture
 
 The server is a **thin client that only uses evipedia.ai's public endpoints**. It does not depend on the evipedia content repo — the public surfaces are the API by design.
@@ -84,11 +88,11 @@ Base URL: `https://evipedia.ai`
 
 | Endpoint | Description |
 |---|---|
-| `GET /reviews.json` | Full catalogue: `canonical_name`, `alternate_names[]`, `permalink`, `permalink_md`, `permalink_meta`, `category`, `creation_date`, `dateModified`, `lastReviewed`, `er_conclusion` |
-| `GET /search.json` | Search index: `short_topic`, `alternate_names`, `ep_keywords`, `ep_category`, `url` |
+| `GET /reviews.json` | Full catalogue: `canonical_name`, `alternate_names[]`, `permalink`, `permalink_md`, `permalink_meta`, `category`, `creation_date`, `dateModified`, `lastReviewed`, `doi`, `er_conclusion` |
+| `GET /search.json` | Search index: `short_topic`, `alternate_names`, `ep_keywords`, `url` |
 | `GET /updates.json` | Change feed, newest first: `title`, `permalink`, `status` (`new`/`updated`), `date` |
 | `GET /{permalink}.md` | Complete review as raw Markdown (frontmatter + full body) |
-| `GET /{permalink}.meta.json` | Flattened medical metadata: `slug`, `topic`, `url`, `datePublished`/`dateModified`/`lastReviewed`, `about` (`type`/`name`/`alternateName`), ordered `citation[]` (`name`, `url`, `pmid?`) |
+| `GET /{permalink}.meta.json` | Flattened medical metadata: `slug`, `topic`, `url`, `doi`, `doi_url`, `datePublished`/`dateModified`/`lastReviewed`, `about` (`type`/`name`/`alternateName`), ordered `citation[]` (`name`, `url`, `pmid?`) |
 | `GET /llms.txt` | Agent/human signpost — includes the stable section anchor list |
 | `GET /sitemap.xml` | Canonical review URLs |
 | `GET /feed.xml` | RSS feed of latest updates |

@@ -1,6 +1,11 @@
 # Evipedia MCP - Change Log
 
 
+### v0.1.33 — 2026-11-30
+
+* `search_reviews`: the description no longer promises a search by category. The search covers names, synonyms and keywords (drug classes such as "statins" or "GLP-1"); a category was never a searchable field
+* README: the table of endpoints lists the fields as served today (`doi`, `doi_url`; no `ep_category`), and says that a search returns topic and URL, not conclusions
+
 ### v0.1.32 — 2026-11-28
 
 * Hosted server: an unexpected error now returns a generic `{"error":"internal server error"}` instead of the internal error text (found by code scanning)

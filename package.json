@@ -1,6 +1,6 @@
 {
   "name": "evipedia-mcp",
-  "version": "0.1.32",
+  "version": "0.1.33",
   "description": "MCP Server for evipedia.ai — evidence-based reviews of health & longevity interventions",
   "type": "module",
   "bin": {
@@ -39,6 +39,9 @@
   "author": "Forever Healthy Foundation",
   "license": "MIT",
   "homepage": "https://evipedia.ai",
+  "bugs": {
+    "url": "https://github.com/forever-healthy/evipedia-mcp/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/forever-healthy/evipedia-mcp.git"
